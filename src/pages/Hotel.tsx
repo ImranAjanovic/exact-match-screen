@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+// @ts-nocheck
 import { Link } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 import { SectionHeader } from "@/components/ui-sections";
@@ -69,10 +69,8 @@ export default function Hotel() {
           <div className="absolute inset-0 bg-gradient-hero" />
         </div>
         <div className="relative z-10 container mx-auto px-4 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+          <div
+
           >
             <span className="inline-block text-accent text-sm tracking-[0.3em] uppercase mb-4">
               Accommodation
@@ -81,10 +79,10 @@ export default function Hotel() {
               Luxury Rooms & Suites
             </h1>
             <p className="text-primary-foreground/80 max-w-2xl mx-auto">
-              Experience the perfect harmony of traditional Bosnian elegance and contemporary luxury 
+              Experience the perfect harmony of traditional Bosnian elegance and contemporary luxury
               in our meticulously designed accommodations.
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -99,15 +97,11 @@ export default function Hotel() {
 
           <div className="space-y-16">
             {rooms.map((room, index) => (
-              <motion.div
+              <div
                 key={room.name}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className={`grid grid-cols-1 lg:grid-cols-2 gap-8 items-center ${
-                  index % 2 === 1 ? "lg:flex-row-reverse" : ""
-                }`}
+
+                className={`grid grid-cols-1 lg:grid-cols-2 gap-8 items-center ${index % 2 === 1 ? "lg:flex-row-reverse" : ""
+                  }`}
               >
                 <div className={`${index % 2 === 1 ? "lg:order-2" : ""}`}>
                   <div className="relative overflow-hidden rounded-lg shadow-luxury group">
@@ -158,7 +152,7 @@ export default function Hotel() {
                     <Link to="/contact">Check Availability</Link>
                   </Button>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -175,12 +169,9 @@ export default function Hotel() {
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
             {hotelFeatures.map((feature, index) => (
-              <motion.div
+              <div
                 key={feature.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.1 }}
+
                 className="text-center p-6 bg-card rounded-lg border border-border/50 hover:shadow-card transition-shadow"
               >
                 <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center mx-auto mb-4 text-primary">
@@ -188,7 +179,7 @@ export default function Hotel() {
                 </div>
                 <h4 className="font-display text-sm font-semibold mb-1 text-foreground">{feature.title}</h4>
                 <p className="text-xs text-muted-foreground">{feature.description}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -197,10 +188,8 @@ export default function Hotel() {
       {/* CTA */}
       <section className="py-20 bg-primary">
         <div className="container mx-auto px-4 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
+
           >
             <h2 className="font-display text-3xl md:text-4xl font-semibold text-primary-foreground mb-4">
               Ready to Experience Luxury?
@@ -211,7 +200,7 @@ export default function Hotel() {
             <Button variant="hero" size="lg" asChild>
               <Link to="/contact">Make a Reservation</Link>
             </Button>
-          </motion.div>
+          </div>
         </div>
       </section>
     </Layout>

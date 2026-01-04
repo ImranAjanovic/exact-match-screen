@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+
 import { ReactNode } from "react";
 
 interface SectionHeaderProps {
@@ -11,34 +11,27 @@ interface SectionHeaderProps {
 
 export function SectionHeader({ badge, title, subtitle, centered = true, light = false }: SectionHeaderProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
+    <div
       className={`mb-12 ${centered ? "text-center" : ""}`}
     >
       {badge && (
-        <span className={`inline-block text-sm tracking-[0.2em] uppercase mb-4 ${
-          light ? "text-accent" : "text-accent"
-        }`}>
+        <span className={`inline-block text-sm tracking-[0.2em] uppercase mb-4 ${light ? "text-accent" : "text-accent"
+          }`}>
           {badge}
         </span>
       )}
-      <h2 className={`font-display text-3xl md:text-4xl lg:text-5xl font-semibold mb-4 ${
-        light ? "text-primary-foreground" : "text-foreground"
-      }`}>
+      <h2 className={`font-display text-3xl md:text-4xl lg:text-5xl font-semibold mb-4 ${light ? "text-primary-foreground" : "text-foreground"
+        }`}>
         {title}
       </h2>
       {subtitle && (
-        <p className={`max-w-2xl text-lg ${centered ? "mx-auto" : ""} ${
-          light ? "text-primary-foreground/80" : "text-muted-foreground"
-        }`}>
+        <p className={`max-w-2xl text-lg ${centered ? "mx-auto" : ""} ${light ? "text-primary-foreground/80" : "text-muted-foreground"
+          }`}>
           {subtitle}
         </p>
       )}
       <div className={`divider-gold mt-6 ${centered ? "" : "mx-0"}`} />
-    </motion.div>
+    </div>
   );
 }
 
@@ -51,11 +44,7 @@ interface FeatureCardProps {
 
 export function FeatureCard({ icon, title, description, delay = 0 }: FeatureCardProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6, delay }}
+    <div
       className="group p-8 bg-card rounded-lg shadow-card hover:shadow-luxury transition-all duration-500 border border-border/50"
     >
       <div className="w-14 h-14 rounded-full bg-secondary flex items-center justify-center mb-6 group-hover:bg-accent group-hover:text-accent-foreground transition-colors duration-300">
@@ -63,7 +52,7 @@ export function FeatureCard({ icon, title, description, delay = 0 }: FeatureCard
       </div>
       <h3 className="font-display text-xl font-semibold mb-3 text-foreground">{title}</h3>
       <p className="text-muted-foreground leading-relaxed">{description}</p>
-    </motion.div>
+    </div>
   );
 }
 
@@ -78,16 +67,11 @@ interface PriceCardProps {
 
 export function PriceCard({ title, price, description, features, highlighted = false, delay = 0 }: PriceCardProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6, delay }}
-      className={`relative p-8 rounded-lg border transition-all duration-500 ${
-        highlighted
+    <div
+      className={`relative p-8 rounded-lg border transition-all duration-500 ${highlighted
           ? "bg-primary text-primary-foreground border-accent shadow-luxury scale-105"
           : "bg-card text-card-foreground border-border hover:shadow-luxury hover:border-accent/50"
-      }`}
+        }`}
     >
       {highlighted && (
         <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-accent text-accent-foreground text-xs font-semibold rounded-full uppercase tracking-wider">
@@ -110,6 +94,6 @@ export function PriceCard({ title, price, description, features, highlighted = f
           </li>
         ))}
       </ul>
-    </motion.div>
+    </div>
   );
 }

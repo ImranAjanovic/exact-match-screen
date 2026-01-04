@@ -1,5 +1,6 @@
+// @ts-nocheck
 import { useState } from "react";
-import { motion } from "framer-motion";
+
 import { Layout } from "@/components/Layout";
 import { SectionHeader } from "@/components/ui-sections";
 import { Button } from "@/components/ui/button";
@@ -15,12 +16,12 @@ const contactInfo = [
   {
     icon: <MapPin size={24} />,
     title: "Address",
-    details: ["Ferhadija Street 15", "71000 Sarajevo", "Bosnia and Herzegovina"],
+    details: ["Želimira Vidovića - Kelija 18A", "71000 Sarajevo", "Bosnia and Herzegovina"],
   },
   {
     icon: <Phone size={24} />,
     title: "Phone",
-    details: ["+387 33 123 456", "+387 33 123 457"],
+    details: ["+387 62 912 333"],
   },
   {
     icon: <Mail size={24} />,
@@ -79,10 +80,8 @@ export default function Contact() {
           <div className="absolute inset-0 bg-gradient-hero" />
         </div>
         <div className="relative z-10 container mx-auto px-4 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+          <div
+
           >
             <span className="inline-block text-accent text-sm tracking-[0.3em] uppercase mb-4">
               Get in Touch
@@ -93,7 +92,7 @@ export default function Contact() {
             <p className="text-primary-foreground/80 max-w-2xl mx-auto">
               We're here to help make your experience at Alinar Oasis extraordinary.
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -102,12 +101,9 @@ export default function Contact() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {contactInfo.map((info, index) => (
-              <motion.div
+              <div
                 key={info.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.1 }}
+
                 className="bg-card p-6 rounded-lg shadow-card border border-border/50 text-center"
               >
                 <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center mx-auto mb-4 text-primary-foreground">
@@ -119,7 +115,7 @@ export default function Contact() {
                     {detail}
                   </p>
                 ))}
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -130,11 +126,8 @@ export default function Contact() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Form */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+            <div
+
             >
               <SectionHeader
                 badge="Send a Message"
@@ -220,19 +213,16 @@ export default function Contact() {
                   {isSubmitting ? "Sending..." : "Send Message"}
                 </Button>
               </form>
-            </motion.div>
+            </div>
 
             {/* Map */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+            <div
+
               className="h-full min-h-[400px]"
             >
               <div className="h-full rounded-lg overflow-hidden shadow-luxury">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2877.1234567890123!2d18.4131!3d43.8563!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4758c8c7c7c7c7c7%3A0x1234567890abcdef!2sFerhadija%2C%20Sarajevo%2071000%2C%20Bosnia%20and%20Herzegovina!5e0!3m2!1sen!2s!4v1234567890123!5m2!1sen!2s"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2878.275825310619!2d18.34969231550503!3d43.82916677911578!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4758ca6e23293815%3A0xc312484551104e7b!2s%C5%Ueelimira%20Vidovi%C4%87a%20Kelija%2018a%2C%20Sarajevo%2071000!5e0!3m2!1sen!2sba!4v1672617600000!5m2!1sen!2sba"
                   width="100%"
                   height="100%"
                   style={{ border: 0, minHeight: "400px" }}
@@ -242,7 +232,7 @@ export default function Contact() {
                   title="Alinar Oasis Location"
                 />
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>

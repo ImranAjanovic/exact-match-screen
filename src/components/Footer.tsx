@@ -34,14 +34,14 @@ export function Footer() {
               </div>
             </div>
             <p className="text-primary-foreground/80 text-sm leading-relaxed mb-6">
-              A sophisticated blend of modern luxury hospitality with traditional Bosnian elegance. 
+              A sophisticated blend of modern luxury hospitality with traditional Bosnian elegance.
               Experience the finest in accommodation, dining, and wellness.
             </p>
             <div className="flex gap-4">
-              <a href="#" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors">
+              <a href="https://www.instagram.com/alinaroasis24/" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors">
                 <Instagram size={18} />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors">
+              <a href="https://www.facebook.com/people/Alinar-Oasis-coffee-shop-restaurant/61582158077903/" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors">
                 <Facebook size={18} />
               </a>
               <a href="#" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors">
@@ -91,15 +91,15 @@ export function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="text-accent mt-1 shrink-0" />
                 <span className="text-primary-foreground/80 text-sm">
-                  Ferhadija Street 15<br />
+                  Želimira Vidovića - Kelija 18A<br />
                   71000 Sarajevo<br />
                   Bosnia and Herzegovina
                 </span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone size={18} className="text-accent shrink-0" />
-                <a href="tel:+38733123456" className="text-primary-foreground/80 hover:text-accent transition-colors text-sm">
-                  +387 33 123 456
+                <a href="tel:+38762912333" className="text-primary-foreground/80 hover:text-accent transition-colors text-sm">
+                  +387 62 912 333
                 </a>
               </li>
               <li className="flex items-center gap-3">

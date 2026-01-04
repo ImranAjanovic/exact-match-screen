@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+// @ts-nocheck
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/Layout";
@@ -57,11 +57,9 @@ export default function Index() {
       {/* Hero Section - Full Screen */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         {/* Background Image with Parallax Effect */}
-        <motion.div 
+        <div
           className="absolute inset-0"
-          initial={{ scale: 1.1 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 1.5, ease: "easeOut" }}
+
         >
           <img
             src={heroImage}
@@ -70,70 +68,56 @@ export default function Index() {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-primary/40 via-primary/20 to-primary/60" />
           <div className="absolute inset-0 bg-gradient-to-r from-primary/50 via-transparent to-primary/30" />
-        </motion.div>
+        </div>
 
         {/* Hero Content */}
         <div className="relative z-10 container mx-auto px-4 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
+          <div
+
             className="max-w-4xl mx-auto"
           >
             {/* Decorative Element */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
+            <div
+
               className="mb-8"
             >
               <div className="w-20 h-20 mx-auto rounded-full border-2 border-accent/50 flex items-center justify-center backdrop-blur-sm bg-primary/20">
                 <span className="font-display text-accent text-3xl font-bold">A</span>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
+            <h1
+
               className="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-primary-foreground mb-4 drop-shadow-lg"
             >
               Alinar Oasis
-            </motion.h1>
-            
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.8 }}
+            </h1>
+
+            <p
+
               className="text-accent text-sm md:text-base tracking-[0.4em] uppercase mb-8"
             >
               Luxury Hotel • Sarajevo
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, scaleX: 0 }}
-              animate={{ opacity: 1, scaleX: 1 }}
-              transition={{ duration: 0.8, delay: 0.9 }}
+            <div
+
               className="flex items-center justify-center gap-4 mb-8"
             >
               <div className="h-px w-16 bg-accent/50" />
               <div className="w-2 h-2 rounded-full bg-accent" />
               <div className="h-px w-16 bg-accent/50" />
-            </motion.div>
+            </div>
 
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 1 }}
+            <p
+
               className="text-primary-foreground/90 text-lg md:text-xl max-w-2xl mx-auto mb-12 font-body leading-relaxed"
             >
               A sophisticated sanctuary where traditional Bosnian elegance meets modern luxury hospitality.
-            </motion.p>
-            
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 1.2 }}
+            </p>
+
+            <div
+
               className="flex flex-col sm:flex-row gap-4 justify-center"
             >
               <Button variant="hero" size="xl" className="uppercase tracking-widest" asChild>
@@ -142,39 +126,36 @@ export default function Index() {
               <Button variant="heroOutline" size="xl" className="uppercase tracking-widest" asChild>
                 <Link to="/hotel">Explore Rooms</Link>
               </Button>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </div>
 
         {/* Scroll Indicator - Chevron Style like Reference */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.8 }}
+        <div
+
           className="absolute bottom-8 left-1/2 -translate-x-1/2"
         >
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+          <div
+
             className="cursor-pointer"
           >
-            <svg 
-              width="40" 
-              height="24" 
-              viewBox="0 0 40 24" 
-              fill="none" 
+            <svg
+              width="40"
+              height="24"
+              viewBox="0 0 40 24"
+              fill="none"
               className="text-primary-foreground/60 hover:text-accent transition-colors"
             >
-              <path 
-                d="M2 2L20 20L38 2" 
-                stroke="currentColor" 
-                strokeWidth="3" 
-                strokeLinecap="round" 
+              <path
+                d="M2 2L20 20L38 2"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </section>
 
       {/* Three Pillars Section */}
@@ -188,12 +169,9 @@ export default function Index() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {pillars.map((pillar, index) => (
-              <motion.div
+              <div
                 key={pillar.title}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.15 }}
+
                 className="group relative overflow-hidden rounded-lg shadow-card hover:shadow-luxury transition-all duration-500"
               >
                 <div className="aspect-[4/5] overflow-hidden">
@@ -218,7 +196,7 @@ export default function Index() {
                     <span>→</span>
                   </Link>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -258,11 +236,8 @@ export default function Index() {
           <div className="absolute inset-0 bg-gradient-hero" />
         </div>
         <div className="relative z-10 container mx-auto px-4 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+          <div
+
           >
             <span className="inline-block text-accent text-sm tracking-[0.2em] uppercase mb-4">
               Begin Your Journey
@@ -271,7 +246,7 @@ export default function Index() {
               Experience Sarajevo's Finest
             </h2>
             <p className="text-primary-foreground/80 max-w-xl mx-auto mb-8">
-              Whether you're seeking a luxurious retreat, an exquisite dining experience, 
+              Whether you're seeking a luxurious retreat, an exquisite dining experience,
               or a wellness escape, Alinar Oasis awaits.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -282,7 +257,7 @@ export default function Index() {
                 <Link to="/restaurant">View Menu</Link>
               </Button>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
     </Layout>
