@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { MapPin, Phone, Mail, Instagram, Facebook, Twitter } from "lucide-react";
+import { MapPin, Phone, Mail, Instagram, Facebook } from "lucide-react";
 
 const footerLinks = {
   explore: [
@@ -38,14 +38,11 @@ export function Footer() {
               Experience the finest in accommodation, dining, and wellness.
             </p>
             <div className="flex gap-4">
-              <a href="https://www.instagram.com/alinaroasis24/" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors">
+              <a href="https://www.instagram.com/alinar751/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors">
                 <Instagram size={18} />
               </a>
-              <a href="https://www.facebook.com/people/Alinar-Oasis-coffee-shop-restaurant/61582158077903/" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors">
+              <a href="https://www.facebook.com/people/Alinar-Oasis-coffee-shop-restaurant/61582158077903/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors">
                 <Facebook size={18} />
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors">
-                <Twitter size={18} />
               </a>
             </div>
           </div>

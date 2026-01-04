@@ -5,29 +5,29 @@ import { Layout } from "@/components/Layout";
 import { SectionHeader, FeatureCard } from "@/components/ui-sections";
 import { Bed, UtensilsCrossed, Dumbbell, Sparkles, Clock, Shield } from "lucide-react";
 import heroImage from "@/assets/hero-hotel.jpg";
-import roomImage from "@/assets/room-suite.jpg";
-import restaurantImage from "@/assets/restaurant.jpg";
+import roomImage from "@/assets/comfortable-apartments.jpg";
+import restaurantImage from "@/assets/coffee-shop.jpg";
 import gymImage from "@/assets/gym.jpg";
 
 const pillars = [
   {
     icon: <Bed size={28} />,
-    title: "Luxury Stay",
-    description: "Experience unparalleled comfort in our elegantly appointed rooms and suites, blending Bosnian heritage with modern luxury.",
+    title: "Comfortable Apartments",
+    description: "Experience unparalleled comfort in our elegantly appointed rooms and suites, blending Bosnian heritage with modern convenience.",
     link: "/hotel",
     image: roomImage,
   },
   {
     icon: <UtensilsCrossed size={28} />,
-    title: "Fine Dining",
-    description: "Savor authentic Bosnian cuisine reimagined with contemporary flair, featuring locally-sourced halal ingredients.",
+    title: "Coffee Shop",
+    description: "Enjoy a pleasant atmosphere in our coffee shop, perfect for relaxing or meeting friends.",
     link: "/restaurant",
     image: restaurantImage,
   },
   {
     icon: <Dumbbell size={28} />,
-    title: "Wellness & Fitness",
-    description: "Rejuvenate body and soul in our state-of-the-art fitness center and tranquil spa sanctuary.",
+    title: "Modern Gym",
+    description: "Newly opened gym equipped with modern machines, ideal for recreational and professional athletes.",
     link: "/gym",
     image: gymImage,
   },
@@ -94,14 +94,14 @@ export default function Index() {
             </h1>
 
             <p
-
-              className="text-accent text-sm md:text-base tracking-[0.4em] uppercase mb-8"
+              className="text-accent text-base md:text-xl font-bold tracking-[0.3em] uppercase mb-4 mt-12 drop-shadow-md"
             >
-              Luxury Hotel • Sarajevo
+              Budget Hotel & Coffee Shop
             </p>
 
-            <div
 
+
+            <div
               className="flex items-center justify-center gap-4 mb-8"
             >
               <div className="h-px w-16 bg-accent/50" />
@@ -110,10 +110,9 @@ export default function Index() {
             </div>
 
             <p
-
               className="text-primary-foreground/90 text-lg md:text-xl max-w-2xl mx-auto mb-12 font-body leading-relaxed"
             >
-              A sophisticated sanctuary where traditional Bosnian elegance meets modern luxury hospitality.
+              Alinar Oasis Budget Hotel & Coffee Shop is a place where comfort, style, and top-tier service create an unforgettable stay. Guests can enjoy a pleasant coffee shop as well as a newly opened gym equipped with modern machines.
             </p>
 
             <div
@@ -163,7 +162,7 @@ export default function Index() {
         <div className="container mx-auto px-4">
           <SectionHeader
             badge="Our Experience"
-            title="Three Pillars of Luxury"
+            title="Three Pillars of Hospitality"
             subtitle="Discover the perfect harmony of accommodation, cuisine, and wellness at Alinar Oasis."
           />
 
@@ -246,8 +245,8 @@ export default function Index() {
               Experience Sarajevo's Finest
             </h2>
             <p className="text-primary-foreground/80 max-w-xl mx-auto mb-8">
-              Whether you're seeking a luxurious retreat, an exquisite dining experience,
-              or a wellness escape, Alinar Oasis awaits.
+              Whether you're seeking a comfortable retreat, a relaxing coffee break,
+              or a fitness routine, Alinar Oasis awaits.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button variant="hero" size="lg" asChild>

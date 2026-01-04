@@ -90,7 +90,7 @@ export default function Contact() {
               Contact Us
             </h1>
             <p className="text-primary-foreground/80 max-w-2xl mx-auto">
-              We're here to help make your experience at Alinar Oasis extraordinary.
+              We're here to help make your experience at Alinar Oasis extraordinary. Reach out for reservations or any inquiries.
             </p>
           </div>
         </div>

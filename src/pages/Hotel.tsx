@@ -1,4 +1,15 @@
-// @ts-nocheck
+import {
+  Dialog,
+  DialogContent,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 import { Link } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 import { SectionHeader } from "@/components/ui-sections";
@@ -6,47 +17,100 @@ import { Button } from "@/components/ui/button";
 import { Wifi, Coffee, Tv, Bath, Mountain, Sparkles, Users, Crown } from "lucide-react";
 import heroImage from "@/assets/hero-hotel.jpg";
 import roomSuite from "@/assets/room-suite.jpg";
+import roomDeluxeDouble from "@/assets/room-deluxe-double.jpg";
 import roomDeluxe from "@/assets/room-deluxe.jpg";
 import roomStandard from "@/assets/room-standard.jpg";
-import roomPenthouse from "@/assets/room-penthouse.jpg";
+
+
+// Deluxe Double Images
+import dd1 from "@/assets/rooms/deluxe-double/1.jpg";
+import dd2 from "@/assets/rooms/deluxe-double/2.jpg";
+import dd3 from "@/assets/rooms/deluxe-double/3.jpg";
+import dd4 from "@/assets/rooms/deluxe-double/4.jpg";
+import dd5 from "@/assets/rooms/deluxe-double/5.jpg";
+import dd6 from "@/assets/rooms/deluxe-double/6.jpg";
+
+// Standard Double Images
+import sd1 from "@/assets/rooms/standard-double/1.jpg";
+import sd2 from "@/assets/rooms/standard-double/2.jpg";
+import sd3 from "@/assets/rooms/standard-double/3.jpg";
+import sd4 from "@/assets/rooms/standard-double/4.jpg";
+
+// Junior Suite Images
+import js1 from "@/assets/rooms/junior-suite/1.jpg";
+import js2 from "@/assets/rooms/junior-suite/2.jpg";
+import js3 from "@/assets/rooms/junior-suite/3.jpg";
+import js4 from "@/assets/rooms/junior-suite/4.jpg";
+import js5 from "@/assets/rooms/junior-suite/5.jpg";
+import js6 from "@/assets/rooms/junior-suite/6.jpg";
+import js7 from "@/assets/rooms/junior-suite/7.jpg";
+import js8 from "@/assets/rooms/junior-suite/8.jpg";
+
+// Two-Bedroom Family Apartment Images
+import tbf1 from "@/assets/rooms/two-bedroom-family-apartment/1.jpg";
+import tbf2 from "@/assets/rooms/two-bedroom-family-apartment/2.jpg";
+import tbf3 from "@/assets/rooms/two-bedroom-family-apartment/3.jpg";
+import tbf4 from "@/assets/rooms/two-bedroom-family-apartment/4.jpg";
+import tbf5 from "@/assets/rooms/two-bedroom-family-apartment/5.jpg";
+
+// One-Bedroom Apartment Images
+import oba1 from "@/assets/rooms/one-bedroom-apartment/1.jpg";
+import oba2 from "@/assets/rooms/one-bedroom-apartment/2.jpg";
+import oba3 from "@/assets/rooms/one-bedroom-apartment/3.jpg";
+import oba4 from "@/assets/rooms/one-bedroom-apartment/4.jpg";
+import oba5 from "@/assets/rooms/one-bedroom-apartment/5.jpg";
 
 const rooms = [
   {
-    name: "Standard Room",
-    description: "Elegant comfort meets modern convenience in our thoughtfully designed standard rooms, featuring traditional Bosnian touches.",
+    name: "Deluxe Double Room",
+    description: "This air-conditioned double room features a fully equipped kitchenette, a flat-screen TV with streaming services, a private bathroom, and an outdoor dining area. Perfect for couples seeking comfort and convenience.",
     price: "180",
-    size: "28 m²",
+    size: "15 m²",
     guests: "2",
-    image: roomStandard,
-    amenities: ["King Bed", "City View", "Free WiFi", "Smart TV", "Mini Bar"],
+    image: roomDeluxeDouble,
+    images: [dd1, dd2, dd3, dd4, dd5, dd6],
+    amenities: ["King Bed", "Kitchenette", "AC", "Free WiFi", "Smart TV", "Balcony"],
   },
   {
-    name: "Deluxe Room",
-    description: "Spacious luxury with panoramic views, featuring handcrafted furnishings and a dedicated work area.",
-    price: "280",
-    size: "42 m²",
+    name: "Standard Double Room",
+    description: "The kitchenette comes with a refrigerator, kitchenware and a tea and coffee maker. This air-conditioned double room includes a flat-screen TV with streaming services, a private bathroom as well as an outdoor dining area. The unit offers 1 bed.",
+    price: "150",
+    size: "13 m²",
     guests: "2",
-    image: roomDeluxe,
-    amenities: ["King Bed", "Mountain View", "Free WiFi", "Smart TV", "Mini Bar", "Work Desk"],
+    image: sd1,
+    images: [sd1, sd2, sd3, sd4],
+    amenities: ["Kitchenette", "AC", "Free WiFi", "Smart TV", "Outdoor Dining", "Ensuite Bathroom"],
   },
   {
-    name: "Executive Suite",
-    description: "Unparalleled elegance with separate living quarters, premium amenities, and stunning mountain vistas.",
+    name: "Junior Suite",
+    description: "Featuring a private entrance, this air-conditioned suite consists of 1 living room, 1 separate bedroom and 1 bathroom with a walk-in shower and bidet. The suite's kitchenette is available for cooking and storing food. This suite features soundproof walls, a tea and coffee maker, flat-screen TV with streaming services, as well as chocolate for guests.",
     price: "450",
-    size: "65 m²",
-    guests: "3",
-    image: roomSuite,
-    amenities: ["King Bed", "Living Room", "Mountain View", "Free WiFi", "Smart TV", "Mini Bar", "Jacuzzi"],
+    size: "35 m²",
+    guests: "4",
+    image: js1,
+    images: [js1, js2, js3, js4, js5, js6, js7, js8],
+    amenities: ["Bedroom + Living Room", "Kitchenette", "AC", "Soundproof", "Private Entrance", "Streaming TV"],
     featured: true,
   },
   {
-    name: "Penthouse Suite",
-    description: "The pinnacle of luxury. A private sanctuary with panoramic city views, private terrace, and butler service.",
-    price: "850",
-    size: "120 m²",
-    guests: "4",
-    image: roomPenthouse,
-    amenities: ["Master Bedroom", "Private Terrace", "Living & Dining", "Jacuzzi", "Butler Service", "Kitchen"],
+    name: "Two-Bedroom Family Apartment",
+    description: "A spacious recently renovated apartment featuring two separate bedrooms and a living area. Bedroom 1 contains 1 queen bed, while Bedroom 2 is equipped with 2 bunk beds. The living room includes 1 sofa bed. The unit offers a total of 4 beds and 2 bathrooms, providing ample space for families or groups.",
+    price: "220",
+    size: "55 m²",
+    guests: "5",
+    image: tbf1,
+    images: [tbf1, tbf2, tbf3, tbf4, tbf5],
+    amenities: ["2 Bedrooms", "2 Bathrooms", "Kitchenette", "AC", "Free WiFi", "Private Entrance"],
+  },
+  {
+    name: "One-Bedroom Apartment",
+    description: "This apartment features a living room with a sofa bed and a separate bedroom with a queen bed. Guests will find a stovetop, a refrigerator, kitchenware and an oven in the well-fitted kitchen. The air-conditioned apartment provides a flat-screen TV, a tea and coffee maker, a seating area, a dining area as well as city views.",
+    price: "200",
+    size: "45 m²",
+    guests: "3",
+    image: oba1,
+    images: [oba1, oba2, oba3, oba4, oba5],
+    amenities: ["Bedroom + Living Room", "Kitchenette", "AC", "Free WiFi", "City View", "Private Entrance"],
   },
 ];
 
@@ -70,7 +134,6 @@ export default function Hotel() {
         </div>
         <div className="relative z-10 container mx-auto px-4 text-center">
           <div
-
           >
             <span className="inline-block text-accent text-sm tracking-[0.3em] uppercase mb-4">
               Accommodation
@@ -99,24 +162,67 @@ export default function Hotel() {
             {rooms.map((room, index) => (
               <div
                 key={room.name}
-
                 className={`grid grid-cols-1 lg:grid-cols-2 gap-8 items-center ${index % 2 === 1 ? "lg:flex-row-reverse" : ""
                   }`}
               >
                 <div className={`${index % 2 === 1 ? "lg:order-2" : ""}`}>
-                  <div className="relative overflow-hidden rounded-lg shadow-luxury group">
-                    {room.featured && (
-                      <div className="absolute top-4 left-4 z-10 px-4 py-2 bg-accent text-accent-foreground text-xs font-semibold rounded-full uppercase tracking-wider flex items-center gap-2">
-                        <Crown size={14} />
-                        Most Popular
-                      </div>
-                    )}
-                    <img
-                      src={room.image}
-                      alt={room.name}
-                      className="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                  </div>
+                  {room.images ? (
+                    <Dialog>
+                      <DialogTrigger asChild>
+                        <div className="relative overflow-hidden rounded-lg shadow-luxury group cursor-pointer">
+                          {room.featured && (
+                            <div className="absolute top-4 left-4 z-10 px-4 py-2 bg-accent text-accent-foreground text-xs font-semibold rounded-full uppercase tracking-wider flex items-center gap-2">
+                              <Crown size={14} />
+                              Most Popular
+                            </div>
+                          )}
+                          <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity z-10 flex items-center justify-center">
+                            <div className="bg-white/90 text-black px-4 py-2 rounded-full flex items-center gap-2 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                              <span className="text-sm font-medium">View Gallery</span>
+                            </div>
+                          </div>
+                          <img
+                            src={room.image}
+                            alt={room.name}
+                            className="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-700"
+                          />
+                        </div>
+                      </DialogTrigger>
+                      <DialogContent className="max-w-4xl w-[90vw] p-0 bg-transparent border-none shadow-none">
+                        <Carousel className="w-full">
+                          <CarouselContent>
+                            {room.images.map((img, i) => (
+                              <CarouselItem key={i}>
+                                <div className="p-1">
+                                  <img
+                                    src={img}
+                                    alt={`${room.name} view ${i + 1}`}
+                                    className="w-full h-[60vh] object-contain rounded-lg"
+                                  />
+                                </div>
+                              </CarouselItem>
+                            ))}
+                          </CarouselContent>
+                          <CarouselPrevious className="left-2" />
+                          <CarouselNext className="right-2" />
+                        </Carousel>
+                      </DialogContent>
+                    </Dialog>
+                  ) : (
+                    <div className="relative overflow-hidden rounded-lg shadow-luxury group">
+                      {room.featured && (
+                        <div className="absolute top-4 left-4 z-10 px-4 py-2 bg-accent text-accent-foreground text-xs font-semibold rounded-full uppercase tracking-wider flex items-center gap-2">
+                          <Crown size={14} />
+                          Most Popular
+                        </div>
+                      )}
+                      <img
+                        src={room.image}
+                        alt={room.name}
+                        className="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    </div>
+                  )}
                 </div>
                 <div className={`${index % 2 === 1 ? "lg:order-1" : ""}`}>
                   <h3 className="font-display text-3xl font-semibold mb-3 text-foreground">{room.name}</h3>
