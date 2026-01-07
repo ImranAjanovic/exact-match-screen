@@ -7,6 +7,25 @@ declare module 'lucide-react' {
         absoluteStrokeWidth?: boolean;
     }
     export type Icon = FC<IconProps>;
+    export type LucideIcon = Icon;
+    export type LucideProps = IconProps;
+    
+    // UI Component icons
+    export const ChevronDown: Icon;
+    export const ChevronUp: Icon;
+    export const ChevronLeft: Icon;
+    export const ChevronRight: Icon;
+    export const ArrowLeft: Icon;
+    export const ArrowRight: Icon;
+    export const Check: Icon;
+    export const Search: Icon;
+    export const Circle: Icon;
+    export const Dot: Icon;
+    export const MoreHorizontal: Icon;
+    export const GripVertical: Icon;
+    export const PanelLeft: Icon;
+    
+    // Project-specific icons
     export const Coffee: Icon;
     export const Leaf: Icon;
     export const Clock: Icon;
@@ -30,7 +49,6 @@ declare module 'lucide-react' {
     export const Crown: Icon;
     export const Award: Icon;
     export const Heart: Icon;
-    // Add other icons as needed
 }
 
 declare module '*.jpg' {
