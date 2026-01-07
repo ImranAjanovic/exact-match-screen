@@ -11,7 +11,6 @@ const footerLinks = {
   services: [
     { name: "Room Service", path: "/hotel" },
     { name: "Fine Dining", path: "/restaurant" },
-    { name: "Spa & Wellness", path: "/gym" },
     { name: "Private Events", path: "/contact" },
   ],
 };

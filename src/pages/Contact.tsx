@@ -35,6 +35,8 @@ const contactInfo = [
   },
 ];
 
+import SEO from "@/components/SEO";
+
 export default function Contact() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -73,6 +75,10 @@ export default function Contact() {
 
   return (
     <Layout>
+      <SEO
+        title="Contact Us - Alinar Oasis"
+        description="Get in touch with Alinar Oasis for reservations and inquiries. Located at Želimira Vidovića - Kelija 18A, Sarajevo."
+      />
       {/* Hero Section */}
       <section className="relative h-[50vh] min-h-[350px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">

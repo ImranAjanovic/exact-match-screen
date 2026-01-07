@@ -123,9 +123,15 @@ const hotelFeatures = [
   { icon: <Sparkles size={24} />, title: "Daily Housekeeping", description: "Turndown service included" },
 ];
 
+import SEO from "@/components/SEO";
+
 export default function Hotel() {
   return (
     <Layout>
+      <SEO
+        title="Luxury Rooms & Suites - Alinar Oasis Hotel"
+        description="Stay in comfort at Alinar Oasis. Our apartments and suites offer modern amenities, kitchenettes, and stunning views of Sarajevo."
+      />
       {/* Hero Section */}
       <section className="relative h-[60vh] min-h-[400px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">

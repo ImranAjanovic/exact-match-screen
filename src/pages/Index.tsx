@@ -19,8 +19,8 @@ const pillars = [
   },
   {
     icon: <UtensilsCrossed size={28} />,
-    title: "Coffee Shop",
-    description: "Enjoy a pleasant atmosphere in our coffee shop, perfect for relaxing or meeting friends.",
+    title: "Restaurant",
+    description: "Savor delicious meals and refreshing drinks in our welcoming restaurant, perfect for any occasion.",
     link: "/restaurant",
     image: restaurantImage,
   },
@@ -51,9 +51,15 @@ const features = [
   },
 ];
 
+import SEO from "@/components/SEO";
+
 export default function Index() {
   return (
     <Layout>
+      <SEO
+        title="Alinar Oasis - Luxury Hotel & Restaurant in Sarajevo"
+        description="Experience the perfect harmony of accommodation, cuisine, and wellness at Alinar Oasis. Luxury rooms, fine dining, and a modern gym in Sarajevo."
+      />
       {/* Hero Section - Full Screen */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         {/* Background Image with Parallax Effect */}
@@ -168,10 +174,10 @@ export default function Index() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {pillars.map((pillar, index) => (
-              <div
+              <Link
+                to={pillar.link}
                 key={pillar.title}
-
-                className="group relative overflow-hidden rounded-lg shadow-card hover:shadow-luxury transition-all duration-500"
+                className="group relative block overflow-hidden rounded-lg shadow-card hover:shadow-luxury transition-all duration-500"
               >
                 <div className="aspect-[4/5] overflow-hidden">
                   <img
@@ -187,15 +193,14 @@ export default function Index() {
                   </div>
                   <h3 className="font-display text-2xl font-semibold mb-2">{pillar.title}</h3>
                   <p className="text-primary-foreground/80 text-sm mb-4 line-clamp-2">{pillar.description}</p>
-                  <Link
-                    to={pillar.link}
+                  <span
                     className="inline-flex items-center gap-2 text-accent text-sm font-medium hover:gap-3 transition-all"
                   >
                     Discover More
                     <span>→</span>
-                  </Link>
+                  </span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>

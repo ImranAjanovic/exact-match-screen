@@ -124,9 +124,15 @@ const facilities: Facility[] = [
   },
 ];
 
+import SEO from "@/components/SEO";
+
 export default function Gym() {
   return (
     <Layout>
+      <SEO
+        title="Fitness Center - Alinar Oasis Gym"
+        description="Train in style at Alinar Oasis Gym. State-of-the-art equipment, group fitness classes, and personal training available in Sarajevo."
+      />
       {/* Hero Section */}
       <section className="relative h-[60vh] min-h-[400px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
@@ -161,7 +167,7 @@ export default function Gym() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {facilities.map((facility, index) => (
               <div
-
+                key={facility.title}
                 className="group p-8 bg-card rounded-lg shadow-card hover:shadow-luxury transition-all duration-500 border border-border/50 text-center"
               >
                 <div className="w-16 h-16 rounded-full bg-secondary flex items-center justify-center mx-auto mb-6 text-primary group-hover:bg-accent group-hover:text-accent-foreground transition-colors duration-300">

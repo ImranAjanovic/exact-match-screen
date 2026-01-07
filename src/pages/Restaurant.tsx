@@ -4,59 +4,133 @@ import { SectionHeader } from "@/components/ui-sections";
 import { Coffee, Leaf, Clock } from "lucide-react";
 import restaurantImage from "@/assets/restaurant.jpg";
 
-const menuCategories = [
+const foodCategories = [
   {
     name: "Breakfast",
-    subtitle: "Served 7:00 - 11:00",
+    subtitle: "Start Your Day",
     items: [
-      { name: "Traditional Bosnian Breakfast", description: "Kajmak, fresh bread, tomatoes, olives, and Bosnian cheese platter", price: "24" },
-      { name: "Eggs Benedict Sarajevo", description: "Poached eggs on toasted somun with suđuk and hollandaise", price: "22" },
-      { name: "Fresh Omelette", description: "Three-egg omelette with your choice of vegetables and cheese", price: "18" },
-      { name: "Continental Pastries", description: "Selection of fresh croissants, pain au chocolat, and local pastries", price: "16" },
+      { name: "Omelette", description: "3 Eggs, Bread", price: "6.00" },
+      { name: "Omelette with Salami", description: "3 Eggs, Salami, Tomato, Sour Cream, Bread", price: "7.00" },
+      { name: "Omelette with Cheese", description: "3 Eggs, Edam Cheese, Tomato, Sour Cream, Bread", price: "7.00" },
+      { name: "Eggs with Sausages", description: "3 Eggs, Sausages, Bread", price: "7.00" },
+      { name: "Polenta", description: "Cornmeal, Sour Cream or Clotted Cream", price: "6.00" },
+      { name: "Fritters", description: "6 Pieces", price: "5.00" },
+      { name: "Fritters with Sour Cream", description: "6 Pieces, Sour Cream", price: "7.00" },
     ],
   },
   {
-    name: "Main Courses",
-    subtitle: "Signature Dishes",
+    name: "Soups & Toast",
+    subtitle: "Light & Warm",
     items: [
-      { name: "Filet Mignon", description: "Premium beef tenderloin with truffle mash and seasonal vegetables", price: "68" },
-      { name: "Lamb Shank Sarajevo", description: "Slow-braised lamb with herbs, served with creamy polenta", price: "58" },
-      { name: "Pan-Seared Sea Bass", description: "Mediterranean sea bass with lemon butter and grilled asparagus", price: "52" },
-      { name: "Chicken Supreme", description: "Free-range chicken breast with wild mushroom sauce", price: "42" },
-      { name: "Vegetarian Moussaka", description: "Layered eggplant, zucchini, and tomatoes with béchamel", price: "36" },
+      { name: "Alinar Kljukuša", description: "Flour, Potato, Garlic, Sour Cream, Butter", price: "12.00" },
+      { name: "Bey's Soup", description: "Okra, Chicken, Spices", price: "6.00" },
+      { name: "Tarhana Soup", description: "Beef, Tarhana, Spices", price: "6.00" },
+      { name: "Soup", description: "Chicken, Vegetables, Pasta", price: "6.00" },
+      { name: "Toast with Gouda/Edamer", description: "Gouda Cheese, Butter", price: "4.50" },
+      { name: "Toast with Turkey", description: "Turkey Salami, Butter", price: "5.00" },
+      { name: "Toast with Turkey and Cheese", description: "Turkey Salami, Gouda Cheese, Butter", price: "6.00" },
     ],
   },
   {
-    name: "BBQ Specialties",
-    subtitle: "From Our Grill",
+    name: "Salads",
+    subtitle: "Fresh & Healthy",
     items: [
-      { name: "Mixed Grill Platter", description: "Ćevapi, sudžukice, pljeskavica, and grilled vegetables for two", price: "78" },
-      { name: "Premium Ćevapi", description: "Hand-rolled beef and lamb ćevapi with onions and kajmak", price: "28" },
-      { name: "Sudžukice", description: "Traditional spiced sausages with roasted peppers", price: "26" },
-      { name: "Lamb Chops", description: "Herb-crusted lamb chops with mint yogurt", price: "54" },
-      { name: "Grilled Ribeye", description: "400g ribeye steak with chimichurri and roasted potatoes", price: "72" },
+      { name: "Chicken Salad", description: "Tomato, Cucumber, Fresh Pepper, Marinated Chicken Strips, Dressing", price: "10.00" },
+      { name: "Caprese Salad", description: "Lettuce, Tomato, Cucumber, Onion and Feta Cheese", price: "10.00" },
+      { name: "Cabbage Salad", description: "", price: "5.00" },
+      { name: "Mixed Salad", description: "", price: "6.00" },
+      { name: "Coleslaw", description: "", price: "7.00" },
+    ],
+  },
+  {
+    name: "Grill Specialties",
+    subtitle: "From the Fire",
+    items: [
+      { name: "Mix Grill for 4", description: "4 Grilled Chicken Fillets, 4 Chicken Skewers, 4 Breaded Chicken Fillets, 8 Ćevapi, 4 Flatbread, French Fries", price: "65.00" },
+      { name: "Trout Fish", description: "Fish, mixture of potato salad or french fries", price: "18.00" },
+    ],
+  },
+
+  {
+    name: "Burgers & Main Dishes",
+    subtitle: "Hearty Meals",
+    items: [
+      { name: "Alinar Burger", description: "Beef, Lettuce, Sauce, French Fries, Cheese", price: "8.50" },
+      { name: "Cheeseburger", description: "Beef, Lettuce, Sauce, French Fries, Cheese", price: "9.00" },
+      { name: "Chickenburger", description: "Chicken, Lettuce, Sauce, French Fries", price: "8.50" },
+      { name: "Chicken Nuggets", description: "Breaded Chicken Fillet, French Fries", price: "9.00" },
+      { name: "Chicken Wrap", description: "Chicken, Sauce, Lettuce, French Fries, Tortilla", price: "9.00" },
+      { name: "Breaded Cheese", description: "Cheese, French Fries", price: "8.00" },
+      { name: "Chicken Risotto", description: "Rice, Chicken, Cooking Cream", price: "8.00" },
+    ],
+  },
+];
+
+const drinkCategories = [
+  {
+    name: "Hot Drinks",
+    subtitle: "Coffee & Tea",
+    items: [
+      { name: "Espresso", description: "", price: "2.50" },
+      { name: "Small Macchiato", description: "", price: "3.00" },
+      { name: "Large Macchiato", description: "", price: "3.50" },
+      { name: "Capuccino", description: "", price: "3.50" },
+      { name: "Americano", description: "", price: "4.00" },
+      { name: "Latte", description: "", price: "3.50" },
+      { name: "Double Espresso", description: "", price: "4.00" },
+      { name: "Hot Chocolate", description: "", price: "4.50" },
+      { name: "Nescafé", description: "", price: "4.00" },
+      { name: "Bosnian Coffee", description: "", price: "3.00" },
+      { name: "Tea", description: "", price: "3.50" },
+    ],
+  },
+  {
+    name: "Cold Beverages",
+    subtitle: "Refreshing Drinks",
+    items: [
+      { name: "Frappuccino", description: "", price: "4.50" },
+      { name: "Frappe Nescafé", description: "", price: "4.00" },
+      { name: "Iced Coffee Alfredo", description: "", price: "4.00" },
+      { name: "Iced Coffee Vanilla", description: "", price: "3.00" },
+      { name: "Cedevita", description: "", price: "3.50" },
+      { name: "Natural Iced Tea", description: "", price: "4.00" },
+      { name: "Fruit Mohito", description: "", price: "5.00" },
+      { name: "Sky Cola / Zero", description: "", price: "3.00" },
+      { name: "Cocta", description: "", price: "4.00" },
+      { name: "Fructal / Juices", description: "", price: "4.00" },
+      { name: "Mineral / Natural Water", description: "", price: "2.50" },
+      { name: "Energy Drink", description: "", price: "4.00" },
+      { name: "Red Bull", description: "", price: "5.00" },
+      { name: "Schweppes", description: "Tonic, Bitter Lemon, Tangerine", price: "4.00" },
+    ],
+  },
+  {
+    name: "Fresh Juices",
+    subtitle: "Vitamin Boost",
+    items: [
+      { name: "Lemonade", description: "", price: "4.00" },
+      { name: "Fresh Orange Juice", description: "", price: "5.00" },
+      { name: "Smoothies", description: "Regular, Protein, or Forest Fruit", price: "6.00" },
+      { name: "Fruit Mix + Oats", description: "", price: "6.00" },
+    ],
+  },
+  {
+    name: "Sides & Sauces",
+    subtitle: "Perfect Additions",
+    items: [
+      { name: "Clotted Cream (Kajmak)", description: "", price: "2.00" },
+      { name: "French Fries – Small", description: "", price: "3.00" },
+      { name: "French Fries – Large", description: "", price: "5.00" },
+      { name: "Sauces", description: "Alinar, Extra Hot, Danivan, Smash, Tzatziki, Tartar", price: "2.00" },
     ],
   },
   {
     name: "Desserts",
-    subtitle: "Sweet Indulgence",
+    subtitle: "Sweet Treats",
     items: [
-      { name: "Baklava Selection", description: "Assorted traditional baklava with pistachio and walnut", price: "16" },
-      { name: "Hurmašice", description: "Traditional Bosnian syrup-soaked cookies with walnuts", price: "14" },
-      { name: "Chocolate Soufflé", description: "Warm Belgian chocolate soufflé with vanilla ice cream", price: "18" },
-      { name: "Tufahija", description: "Poached apple stuffed with walnuts and whipped cream", price: "14" },
-    ],
-  },
-  {
-    name: "Beverages",
-    subtitle: "Non-Alcoholic Selection",
-    items: [
-      { name: "Bosnian Coffee", description: "Traditional dzezva-prepared coffee with lokum", price: "8" },
-      { name: "Premium Tea Selection", description: "Organic teas from around the world", price: "7" },
-      { name: "Fresh Squeezed Juices", description: "Orange, apple, grapefruit, or seasonal blend", price: "10" },
-      { name: "Signature Mocktails", description: "Virgin Mojito, Berry Fizz, or Passion Sunrise", price: "14" },
-      { name: "Smoothie Bowl", description: "Açaí, mango, or mixed berry with granola topping", price: "16" },
-      { name: "Mineral Water", description: "Still or sparkling, 750ml", price: "6" },
+      { name: "Baklava – Piece", description: "Walnuts, Phyllo Pastry, Sugar Syrup", price: "6.00" },
+      { name: "Pancakes – Portion", description: "Nutella, Chocolate, and Jam", price: "6.00" },
+      { name: "Dessert", description: "", price: "3.00" },
     ],
   },
 ];
@@ -65,11 +139,58 @@ const diningFeatures = [
   { icon: <Leaf size={24} />, title: "Locally Sourced", description: "Fresh ingredients from Bosnian farms" },
   { icon: <Coffee size={24} />, title: "Halal Certified", description: "All our meats are 100% halal" },
   { icon: <Clock size={24} />, title: "Open Daily", description: "Breakfast, lunch, and dinner service" },
+  { icon: <Coffee size={24} />, title: "Premium Coffee", description: "Barista-crafted specialty coffee" },
 ];
+
+import SEO from "@/components/SEO";
+
+function MenuColumn({ categories }: { categories: typeof foodCategories }) {
+  return (
+    <div className="space-y-16">
+      {categories.map((category) => (
+        <div key={category.name} className="break-inside-avoid">
+          <div className="text-center mb-8">
+            <h3 className="font-display text-3xl font-semibold text-foreground mb-2">
+              {category.name}
+            </h3>
+            <p className="text-accent text-sm tracking-wider uppercase">{category.subtitle}</p>
+            <div className="divider-gold mt-4" />
+          </div>
+
+          <div className="space-y-6">
+            {category.items.map((item) => (
+              <div
+                key={item.name}
+                className="group flex justify-between items-start gap-4 pb-4 border-b border-border/50 hover:border-accent/50 transition-colors"
+              >
+                <div className="flex-1">
+                  <h4 className="font-display text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
+                    {item.name}
+                  </h4>
+                  {item.description && (
+                    <p className="text-muted-foreground text-sm mt-1">{item.description}</p>
+                  )}
+                </div>
+                <div className="text-right shrink-0">
+                  <span className="font-display text-xl font-bold text-accent">{item.price}</span>
+                  <span className="text-muted-foreground text-sm ml-1">BAM</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function Restaurant() {
   return (
     <Layout>
+      <SEO
+        title="Fine Dining - Alinar Oasis Restaurant"
+        description="Savor authentic Bosnian cuisine and international dishes at Alinar Oasis Restaurant. Open daily for breakfast, lunch, and dinner."
+      />
       {/* Hero Section */}
       <section className="relative h-[60vh] min-h-[400px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
@@ -95,9 +216,10 @@ export default function Restaurant() {
       {/* Dining Features */}
       <section className="py-12 bg-secondary/30">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {diningFeatures.map((feature, index) => (
               <div
+                key={feature.title}
                 className="flex items-center gap-4 justify-center"
               >
                 <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground">
@@ -122,37 +244,9 @@ export default function Restaurant() {
             subtitle="From traditional Bosnian breakfast to exquisite dinner selections, our menu celebrates local flavors with international finesse."
           />
 
-          <div className="max-w-4xl mx-auto space-y-16">
-            {menuCategories.map((category, categoryIndex) => (
-              <div key={category.name}>
-                <div className="text-center mb-8">
-                  <h3 className="font-display text-3xl font-semibold text-foreground mb-2">
-                    {category.name}
-                  </h3>
-                  <p className="text-accent text-sm tracking-wider uppercase">{category.subtitle}</p>
-                  <div className="divider-gold mt-4" />
-                </div>
-
-                <div className="space-y-6">
-                  {category.items.map((item, itemIndex) => (
-                    <div
-                      className="group flex justify-between items-start gap-4 pb-4 border-b border-border/50 hover:border-accent/50 transition-colors"
-                    >
-                      <div className="flex-1">
-                        <h4 className="font-display text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
-                          {item.name}
-                        </h4>
-                        <p className="text-muted-foreground text-sm mt-1">{item.description}</p>
-                      </div>
-                      <div className="text-right shrink-0">
-                        <span className="font-display text-xl font-bold text-accent">{item.price}</span>
-                        <span className="text-muted-foreground text-sm ml-1">BAM</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
+          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16 items-start">
+            <MenuColumn categories={foodCategories} />
+            <MenuColumn categories={drinkCategories} />
           </div>
 
           {/* Note */}
