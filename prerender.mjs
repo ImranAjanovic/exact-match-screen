@@ -16,43 +16,74 @@ const routes = [
     '/contact'
 ];
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function waitForServerReady(url, timeoutMs = 20000) {
+    const start = Date.now();
+    while (Date.now() - start < timeoutMs) {
+        try {
+            const res = await fetch(url, { method: 'GET' });
+            if (res.ok) return;
+        } catch {
+            // ignore until ready
+        }
+        await sleep(300);
+    }
+    throw new Error(`Preview server not ready at ${url} within ${timeoutMs}ms`);
+}
+
 async function prerender() {
     console.log('Starting preview server for pre-rendering...');
 
     // Start the preview server
-    const preview = spawn('npm', ['run', 'preview', '--', '--port', port.toString()], {
+    const preview = spawn('npm', ['run', 'preview', '--', '--port', port.toString(), '--strictPort'], {
         stdio: 'inherit',
         shell: true
     });
 
-    // Give the server time to start
-    await new Promise(resolve => setTimeout(resolve, 3000));
+    let exitCode = 0;
+    let browser;
 
     try {
-        const browser = await puppeteer.launch({ headless: true });
+        await waitForServerReady(`http://localhost:${port}/`);
+
+        browser = await puppeteer.launch({
+            headless: true,
+            // Required in many CI/sandbox environments
+            args: ['--no-sandbox', '--disable-setuid-sandbox']
+        });
 
         for (const route of routes) {
             const page = await browser.newPage();
+            page.setDefaultNavigationTimeout(30000);
+            page.setDefaultTimeout(30000);
 
-            // Navigate to the route
+            // Prevent third-party embeds (e.g., Google Maps) from keeping the network “busy” forever.
+            await page.setRequestInterception(true);
+            page.on('request', (req) => {
+                const url = req.url();
+                const isAllowed =
+                    url.startsWith(`http://localhost:${port}`) ||
+                    url.startsWith('data:') ||
+                    url.startsWith('blob:');
+                if (!isAllowed) return req.abort();
+                return req.continue();
+            });
+
             const url = `http://localhost:${port}${route}`;
             console.log(`Pre-rendering: ${url}`);
 
-            // Wait for network idle to ensure everything is loaded
-            await page.goto(url, { waitUntil: 'networkidle0' });
+            // networkidle0 can hang forever on pages with external iframes/scripts.
+            await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
 
-            // extra wait to be safe for hydration
-            await new Promise(r => setTimeout(r, 500));
+            // small wait for client render
+            await sleep(250);
 
             const content = await page.content();
 
-            // Determine output path
-            // For root '/', save to index.html
-            // For others, e.g. /hotel, save to hotel/index.html
             const fileName = route === '/' ? 'index.html' : path.join(route.substring(1), 'index.html');
             const filePath = path.join(distDir, fileName);
 
-            // Ensure directory exists
             const dir = path.dirname(filePath);
             if (!fs.existsSync(dir)) {
                 fs.mkdirSync(dir, { recursive: true });
@@ -64,17 +95,26 @@ async function prerender() {
             await page.close();
         }
 
-        await browser.close();
         console.log('Pre-rendering complete.');
-
     } catch (error) {
+        exitCode = 1;
         console.error('Error during pre-rendering:', error);
-        process.exit(1);
     } finally {
-        // Kill the preview server
-        preview.kill();
-        // Force kill if necessary (often needed for child processes on some OS)
-        process.exit(0);
+        try {
+            if (browser) await browser.close();
+        } catch {
+            // ignore
+        }
+
+        try {
+            if (preview && !preview.killed) preview.kill('SIGTERM');
+        } catch {
+            // ignore
+        }
+
+        // Give the preview process a moment to exit cleanly.
+        await sleep(500);
+        process.exit(exitCode);
     }
 }
 
